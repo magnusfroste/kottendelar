@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar). -->
+  <title>Kotten delar lika – kompisar och turordning</title>
+  <meta name="description" content="Dela äpplen lika mellan kompisar, se vems tur det är och välj snälla sätt att vara en bra kompis. För förskolan, 3–5 år, allt läses upp.">
+  <meta name="theme-color" content="#2f7d4f">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <div class="pips" id="pips" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div>
+      <button class="icon-button" id="home" type="button" aria-label="Till början" hidden>🏠</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten says hello, four big pictures to choose from – nothing to read -->
+    <section class="screen" id="start">
+      <button class="kotten-hello" id="hello" type="button" aria-label="Kotten säger hej">
+        <img src="kotten/hej.svg" alt="">
+      </button>
+      <h1 class="adult-text">Kotten delar lika</h1>
+      <div class="tiles" id="tiles"></div>
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar (Lpfö 18):</b></p>
+        <ul>
+          <li><b>Matematik – antal och att dela:</b> utvecklar sin förmåga att använda matematiska begrepp och resonera om antal; att dela lika, se att alla har lika många och vad man gör med det som blir över.</li>
+          <li><b>Normer och värden – rättvisa och samspel:</b> utvecklar sin förmåga att ta hänsyn till och leva sig in i andra människors situation, och vilja hjälpa andra; att turas om och förstå att alla ska få en tur.</li>
+          <li><b>Empati och samarbete:</b> utvecklar sin förmåga att fungera enskilt och i grupp, att hantera konflikter och förstå rättigheter och skyldigheter.</li>
+        </ul>
+        <p><b>Fyra lekar:</b> Dela lika (dra äpplen till kompisarna tills alla har lika många) · Ett blir över (dela på mitten eller spara) · Vems tur? (vem har inte gungat än, vem kommer sen i raden) · Snälla val (vad kan du göra när en kompis är ledsen eller vill vara med?).</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Räkna högt tillsammans: ”En till dig, en till mig …” – och fråga ”Har alla lika många? Hur vet du det?”</li>
+          <li>När ett äpple blir över finns inget fel svar. Fråga: ”Vad är rättvist? Vad skulle du vilja?”</li>
+          <li>I Snälla val är två bilder snälla. Efter varje fråga: ”Har du varit med om det? Vad gjorde du?” Tryck på pilen när ni har pratat klart.</li>
+        </ul>
+        <p>Allt läses upp och visas med bilder; barnet kan dra eller trycka. Fel kostar ingenting: Kotten ger en ledtråd, och efter två försök visar Kotten hur. Ingen tid, inga poäng.</p>
+        <p>Inga konton, ingen reklam och inga uppgifter om barnet. Bara ljudinställningen sparas, på den här enheten.</p>
+        <p class="credit">Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. Bilder: Shipholm. Kotten: Skolappar.</p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+
+    <!-- Play: one task at a time; the activity fills the stage -->
+    <section class="screen" id="play" hidden>
+      <p class="task-text adult-text" id="task-text" aria-live="polite"></p>
+      <div class="stage" id="stage"></div>
+      <div class="kotten-row">
+        <button class="kotten-buddy" id="buddy" type="button" aria-label="Kotten: har alla lika många?">
+          <img id="buddy-img" src="kotten/vantar.svg" alt="">
+        </button>
+        <button class="icon-button big" id="speak" type="button" aria-label="Lyssna igen">🗣️</button>
+        <p class="say-text adult-text" id="say-text" aria-live="polite"></p>
+        <button class="next" id="next" type="button" aria-label="Nästa" hidden>➜</button>
+      </div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, and "en gång till?" -->
+    <section class="screen" id="done" hidden>
+      <div class="reward" id="reward" aria-hidden="true"></div>
+      <img class="kotten-big" src="kotten/jublar.svg" alt="Kotten jublar">
+      <p class="adult-text">Hurra! Du klarade allt.</p>
+      <div class="done-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻</button>
+        <button class="primary secondary" id="back" type="button" aria-label="Välj en annan lek">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
